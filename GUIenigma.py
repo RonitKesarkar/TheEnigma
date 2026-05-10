@@ -26,22 +26,23 @@ def click_button1():
     pairs.append(pair8.get())
     pairs.append(pair9.get())
     pairs.append(pair10.get())
-    print(alpha)
+
     for pair in pairs:
-        exc=pair.upper()
-        print(exc)
-        exclist=[str(i) for i in (exc)]
-        print(exclist)
-        for i in range(26):
-            if alpha[i]==exclist[0]:
-                for j in range(26):
-                    if alpha[j]==exclist[1]:
-                        temp=alpha[i]
-                        alpha[i]=alpha[j]
-                        alpha[j]=temp
-                        break
-                break
-    print(alpha)
+        if pair=="":
+            continue
+        else:
+            exc=pair.upper()
+            exclist=[str(i) for i in (exc)]
+            for i in range(26):
+                if alpha[i]==exclist[0]:
+                    for j in range(26):
+                        if alpha[j]==exclist[1]:
+                            temp=alpha[i]
+                            alpha[i]=alpha[j]
+                            alpha[j]=temp
+                            break
+                    break
+    
     temp=int(combo1.get())
     temp=temp-1
     for i in range(5):
@@ -167,77 +168,176 @@ def click_button2():
     message.set("")
     code.set("")
 
-root=tk.Tk()
-root.title("Enigma Machine")
-root.geometry("{0}x{1}+0+0".format(root.winfo_screenwidth(),root.winfo_screenheight()))
+root = tk.Tk()
+root.title("Enigma Secure Messenger")
+root.geometry("950x700")
+root.configure(bg="#1b1f24")
 
-frame=tk.Frame(root, padx=10, pady=10)
+# Center container
+frame = tk.Frame(root, bg="#1b1f24")
+frame.place(relx=0.5, rely=0.5, anchor="center")
 
-frame.pack(fill=tk.BOTH, expand=True)
-tk.Label(frame, text="Choose the rotors").grid(column=0, row=0)
-rotorCombo=tk.Frame(frame)
-rotorCombo.grid(column=0, row=1, columnspan=3, rowspan=2)
-tk.Label(rotorCombo, text="Rotor 1").grid(column=0, row=0)
-tk.Label(rotorCombo, text="Rotor 2").grid(column=1, row=0)
-tk.Label(rotorCombo, text="Rotor 3").grid(column=2, row=0)
-combo1=tk.StringVar()
-ttk.Combobox(rotorCombo, textvariable=combo1, values=(1,2,3,4,5), width=2).grid(column=0, row=1)
-combo2=tk.StringVar()
-ttk.Combobox(rotorCombo, textvariable=combo2, values=(1,2,3,4,5), width=2).grid(column=1, row=1)
-combo3=tk.StringVar()
-ttk.Combobox(rotorCombo, textvariable=combo3, values=(1,2,3,4,5), width=2).grid(column=2, row=1)
+# Title
+tk.Label(
+    frame,
+    text="ENIGMA MACHINE",
+    font=("Consolas", 20, "bold"),
+    bg="#1b1f24",
+    fg="#00ff88"
+).pack(pady=(0, 25))
 
-tk.Label(frame, text="").grid(column=0, row=3)
-tk.Label(frame, text="Set the positions of the rotors").grid(column=0, row=4)
-rotorSet=tk.Frame(frame)
-rotorSet.grid(column=0, row=5, columnspan=3, rowspan=2)
-tk.Label(rotorSet, text="Rotor 1").grid(column=0, row=0)
-tk.Label(rotorSet, text="Rotor 2").grid(column=1, row=0)
-tk.Label(rotorSet, text="Rotor 3").grid(column=2, row=0)
-set1=tk.StringVar()
-ttk.Combobox(rotorSet, textvariable=set1, values=(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26), width=2).grid(column=0, row=1)
-set2=tk.StringVar()
-ttk.Combobox(rotorSet, textvariable=set2, values=(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26), width=2).grid(column=1, row=1)
-set3=tk.StringVar()
-ttk.Combobox(rotorSet, textvariable=set3, values=(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26), width=2).grid(column=2, row=1)
+# ============================
+# ROTOR SECTION
+# ============================
+tk.Label(
+    frame,
+    text="Choose Rotors",
+    font=("Arial", 10, "bold"),
+    bg="#1b1f24",
+    fg="white"
+).pack()
 
-tk.Label(frame, text="").grid(column=0, row=7)
-tk.Label(frame, text="Enter the alphabet pairs to be swapped").grid(column=0, row=8)
-switches=tk.Frame(frame)
-switches.grid(column=0, row=9, columnspan=5, rowspan=2)
-pair1=tk.StringVar()
-tk.Entry(switches, width=4, textvariable=pair1).grid(column=0, row=0)
-pair2=tk.StringVar()
-tk.Entry(switches, width=4, textvariable=pair2).grid(column=1, row=0)
-pair3=tk.StringVar()
-tk.Entry(switches, width=4, textvariable=pair3).grid(column=2, row=0)
-pair4=tk.StringVar()
-tk.Entry(switches, width=4, textvariable=pair4).grid(column=3, row=0)
-pair5=tk.StringVar()
-tk.Entry(switches, width=4, textvariable=pair5).grid(column=4, row=0)
-pair6=tk.StringVar()
-tk.Entry(switches, width=4, textvariable=pair6).grid(column=0, row=1)
-pair7=tk.StringVar()
-tk.Entry(switches, width=4, textvariable=pair7).grid(column=1, row=1)
-pair8=tk.StringVar()
-tk.Entry(switches, width=4, textvariable=pair8).grid(column=2, row=1)
-pair9=tk.StringVar()
-tk.Entry(switches, width=4, textvariable=pair9).grid(column=3, row=1)
-pair10=tk.StringVar()
-tk.Entry(switches, width=4, textvariable=pair10).grid(column=4, row=1)
+rotorCombo = tk.Frame(frame, bg="#1b1f24")
+rotorCombo.pack(pady=8)
 
-tk.Label(frame, text="").grid(column=0, row=11)
-buttonFrame=tk.Frame(frame)
-buttonFrame.grid(column=0, row=12, columnspan=2)
-button1=tk.Button(buttonFrame, text="OK", command=click_button1).grid(column=0, row=0)
-button2=tk.Button(buttonFrame, text="Clear", command=click_button2).grid(column=1, row=0)
+combo1 = tk.StringVar()
+combo2 = tk.StringVar()
+combo3 = tk.StringVar()
 
-tk.Label(frame, text="").grid(column=0, row=13)
-tk.Label(frame, text="Enter the message").grid(column=0, row=14)
-message=tk.StringVar()
-tk.Entry(frame, width=50, textvariable=message).grid(column=0, row=15)
-tk.Label(frame, text="").grid(column=0, row=16)
-tk.Label(frame, text="Encrypted message is").grid(column=0, row=17)
-code=tk.StringVar()
-tk.Entry(frame, width=50, textvariable=code, state="readonly").grid(column=0, row=18)
+ttk.Combobox(rotorCombo, textvariable=combo1, values=(1,2,3,4,5), width=4).grid(row=0, column=0, padx=8)
+ttk.Combobox(rotorCombo, textvariable=combo2, values=(1,2,3,4,5), width=4).grid(row=0, column=1, padx=8)
+ttk.Combobox(rotorCombo, textvariable=combo3, values=(1,2,3,4,5), width=4).grid(row=0, column=2, padx=8)
+
+# ============================
+# POSITION SECTION
+# ============================
+tk.Label(
+    frame,
+    text="Rotor Positions",
+    font=("Arial", 10, "bold"),
+    bg="#1b1f24",
+    fg="white"
+).pack(pady=(12,0))
+
+rotorSet = tk.Frame(frame, bg="#1b1f24")
+rotorSet.pack(pady=8)
+
+set1 = tk.StringVar()
+set2 = tk.StringVar()
+set3 = tk.StringVar()
+
+positions = tuple(range(1,27))
+
+ttk.Combobox(rotorSet, textvariable=set1, values=positions, width=4).grid(row=0, column=0, padx=8)
+ttk.Combobox(rotorSet, textvariable=set2, values=positions, width=4).grid(row=0, column=1, padx=8)
+ttk.Combobox(rotorSet, textvariable=set3, values=positions, width=4).grid(row=0, column=2, padx=8)
+
+# ============================
+# PLUGBOARD
+# ============================
+tk.Label(
+    frame,
+    text="Plugboard Pairs",
+    font=("Arial", 10, "bold"),
+    bg="#1b1f24",
+    fg="white"
+).pack(pady=(15,0))
+
+switches = tk.Frame(frame, bg="#1b1f24")
+switches.pack(pady=8)
+
+pair_vars = []
+
+for i in range(10):
+    var = tk.StringVar()
+    pair_vars.append(var)
+
+    tk.Entry(
+        switches,
+        width=4,
+        textvariable=var,
+        justify="center",
+        font=("Consolas", 9),
+        bg="#101418",
+        fg="#00ff88",
+        insertbackground="white"
+    ).grid(
+        row=i//5,
+        column=i%5,
+        padx=4,
+        pady=4
+    )
+
+pair1, pair2, pair3, pair4, pair5, pair6, pair7, pair8, pair9, pair10 = pair_vars
+
+# ============================
+# BUTTONS
+# ============================
+buttonFrame = tk.Frame(frame, bg="#1b1f24")
+buttonFrame.pack(pady=20)
+
+tk.Button(
+    buttonFrame,
+    text="Encrypt / Decrypt",
+    command=click_button1,
+    bg="#00aa66",
+    fg="white",
+    width=16
+).grid(row=0, column=0, padx=8)
+
+tk.Button(
+    buttonFrame,
+    text="Clear",
+    command=click_button2,
+    bg="#aa3333",
+    fg="white",
+    width=10
+).grid(row=0, column=1, padx=8)
+
+# ============================
+# MESSAGE
+# ============================
+tk.Label(
+    frame,
+    text="Message",
+    font=("Arial", 10, "bold"),
+    bg="#1b1f24",
+    fg="white"
+).pack()
+
+message = tk.StringVar()
+
+tk.Entry(
+    frame,
+    width=70,
+    textvariable=message,
+    font=("Consolas", 11),
+    bg="#101418",
+    fg="#00ff88",
+    insertbackground="white"
+).pack(pady=8)
+
+# ============================
+# OUTPUT
+# ============================
+tk.Label(
+    frame,
+    text="Encrypted Message",
+    font=("Arial", 10, "bold"),
+    bg="#1b1f24",
+    fg="white"
+).pack()
+
+code = tk.StringVar()
+
+tk.Entry(
+    frame,
+    width=70,
+    textvariable=code,
+    state="readonly",
+    font=("Consolas", 11),
+    readonlybackground="#101418",
+    fg="#ffd166"
+).pack(pady=8)
+
 root.mainloop()
